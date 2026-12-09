@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="事情会变得很疯狂：AI 的未来，与通往 AGI 之路。AJ · WaytoAGI">
+<title>事情会变得很疯狂 · AI 的未来，与通往 AGI 之路</title>
+<link rel="icon" href="%%ICON%%">
+<style>
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#020308;color:#F5F6F8;font:15px/1.6 "PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body.idle{cursor:none}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none;touch-action:none}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:#020308;color:rgba(245,246,248,.5);letter-spacing:.3em;font-size:13px}
+#bar{position:fixed;left:0;right:0;bottom:0;height:2px;transform-origin:0 50%;transform:scaleX(0);transition:transform .6s cubic-bezier(.16,1,.3,1),opacity .4s;background:linear-gradient(90deg,#FC4A55,#FFB045,#FFFA6D,#30FD2F,#3BA9FE,#965DED);opacity:.75}
+body.idle #bar{opacity:0}
+#hint{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);padding:7px 16px;border-radius:99px;background:rgba(10,12,20,.72);color:rgba(245,246,248,.72);font-size:13px;letter-spacing:.06em;transition:opacity .8s;pointer-events:none;white-space:nowrap}
+#hint.off{opacity:0}
+#notes{position:fixed;left:0;right:0;bottom:0;padding:18px 28px 20px;background:rgba(8,9,14,.94);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 32px;align-items:start;border-top:1px solid rgba(255,255,255,.08)}
+#notes p{margin:0;max-width:74ch;font-size:19px;line-height:1.75}
+#notes span{color:rgba(245,246,248,.5);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13px}
+#index{position:fixed;inset:0;background:rgba(4,5,10,.95);overflow:auto;padding:7vh 9vw}
+#index h4{margin:0 0 3vh;font-weight:500;font-size:13px;letter-spacing:.2em;color:rgba(245,246,248,.5)}
+#index ol{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:4px 40px}
+#index li{counter-increment:n;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.09);cursor:pointer;font-size:19px;display:flex;gap:16px;align-items:baseline}
+#index li::before{content:counter(n,decimal-leading-zero);font-size:12px;color:rgba(245,246,248,.4);font-variant-numeric:tabular-nums}
+#index li:hover{color:#FFFA6D}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<canvas id="stage" tabindex="0" aria-label="演示文稿：事情会变得很疯狂"></canvas>
+<div id="bar"></div>
+<div id="hint">← → 翻页 · F 全屏 · N 讲稿 · O 目录</div>
+<div id="notes" hidden><p></p><span></span></div>
+<div id="index" hidden><h4>目录 · 点击跳转 · ESC 关闭</h4><ol></ol></div>
+<div id="load">正在点亮……</div>
+<script>
+const ASSET = { logoDark: "%%LOGO_CN_DARK%%", logoLight: "%%LOGO_CN_LIGHT%%", logoLightDark: "%%LOGO_CN_LIGHT_DARKICON%%", qr: "%%QR%%", loc: "%%LOC%%" };
+%%JS%%
+Deck.start();
+</script>
+</body>
+</html>
